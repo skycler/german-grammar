@@ -1,34 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>German Grammar</title>
+  <title>Deutsche Grammatik</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>🇩🇪 German Grammar</h1>
-    <p class="subtitle">A concise reference &amp; exercise hub</p>
+    <h1>🇩🇪 Deutsche Grammatik</h1>
+    <p class="untertitel">Konjugationsübungen</p>
   </header>
 
   <main>
-    <section class="card">
-      <h2>Articles &amp; Cases</h2>
-      <p>Nominative, Accusative, Dative, Genitive — definite &amp; indefinite articles.</p>
-    </section>
-    <section class="card">
-      <h2>Verb Conjugation</h2>
-      <p>Regular and irregular verbs in present, past, and perfect tenses.</p>
-    </section>
-    <section class="card">
-      <h2>Sentence Structure</h2>
-      <p>Word order rules, subordinate clauses, and verb placement.</p>
-    </section>
+
+    <!-- ── Homepage ── -->
+    <div id="view-home" class="view">
+      <div class="karten-grid">
+
+        <button class="uebungs-karte" data-view="view-u1">
+          <span class="uebungs-icon">🔍</span>
+          <h2>Formen bestimmen</h2>
+          <p>Einen Satz analysieren und Personalform, Zeitform sowie Grundform bestimmen.</p>
+        </button>
+
+        <button class="uebungs-karte" data-view="view-u2">
+          <span class="uebungs-icon">✍️</span>
+          <h2>Satz schreiben</h2>
+          <p>Aus drei Vorgaben den grammatisch richtigen Satz bilden.</p>
+        </button>
+
+        <button class="uebungs-karte" data-view="view-u3">
+          <span class="uebungs-icon">🔄</span>
+          <h2>Formen jonglieren</h2>
+          <p>Einen Satz durch Änderung einer Form umwandeln.</p>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- ── Übung 1: Formen bestimmen ── -->
+    <div id="view-u1" class="view versteckt">
+      <div class="uebungs-container">
+        <button class="btn-zurueck" data-view="view-home">← Zurück</button>
+        <div class="aufgabenkarte">
+          <p class="anweisung">Bestimme die Formen dieses Satzes:</p>
+          <p id="u1-satz" class="satz-anzeige"></p>
+
+          <div class="formular">
+            <div class="formular-zeile">
+              <label for="u1-person">Personalform</label>
+              <select id="u1-person">
+                <option value="">— wählen —</option>
+                <option value="ich">ich</option>
+                <option value="du">du</option>
+                <option value="er/sie/es">er/sie/es</option>
+                <option value="wir">wir</option>
+                <option value="ihr">ihr</option>
+                <option value="sie/Sie">sie/Sie</option>
+              </select>
+            </div>
+            <div class="formular-zeile">
+              <label for="u1-zeitform">Zeitform</label>
+              <select id="u1-zeitform">
+                <option value="">— wählen —</option>
+                <option value="Präsens">Präsens</option>
+                <option value="Präteritum">Präteritum</option>
+                <option value="Perfekt">Perfekt</option>
+              </select>
+            </div>
+            <div class="formular-zeile">
+              <label for="u1-grundform">Grundform (Infinitiv)</label>
+              <input type="text" id="u1-grundform" placeholder="z. B. gehen" autocomplete="off" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="karte-fusszeile">
+            <span id="u1-punkte" class="punkte-inline">0 / 0 richtig</span>
+            <button id="u1-pruefen">Überprüfen</button>
+          </div>
+          <div id="u1-feedback" class="feedback versteckt"></div>
+          <button id="u1-weiter" class="btn-weiter versteckt">Nächste Übung →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Übung 2: Satz schreiben ── -->
+    <div id="view-u2" class="view versteckt">
+      <div class="uebungs-container">
+        <button class="btn-zurueck" data-view="view-home">← Zurück</button>
+        <div class="aufgabenkarte">
+          <p class="anweisung">Bilde den richtigen Satz:</p>
+          <div class="chips">
+            <span id="u2-chip-person"   class="chip chip-person"></span>
+            <span class="chip-plus">+</span>
+            <span id="u2-chip-zeitform" class="chip chip-zeitform"></span>
+            <span class="chip-plus">+</span>
+            <span id="u2-chip-verb"     class="chip chip-verb"></span>
+          </div>
+          <div class="eingabe-zeile">
+            <input type="text" id="u2-eingabe" placeholder="z. B. Ich ging." autocomplete="off" spellcheck="false" />
+            <button id="u2-pruefen">Überprüfen</button>
+          </div>
+          <div class="karte-fusszeile-links">
+            <span id="u2-punkte" class="punkte-inline">0 / 0 richtig</span>
+          </div>
+          <div id="u2-feedback" class="feedback versteckt"></div>
+          <button id="u2-weiter" class="btn-weiter versteckt">Nächste Übung →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Übung 3: Formen jonglieren ── -->
+    <div id="view-u3" class="view versteckt">
+      <div class="uebungs-container">
+        <button class="btn-zurueck" data-view="view-home">← Zurück</button>
+        <div class="aufgabenkarte">
+          <p class="anweisung">Forme den Satz um:</p>
+          <p id="u3-satz" class="satz-anzeige"></p>
+          <div class="aenderung">
+            <span id="u3-chip-alt" class="chip"></span>
+            <span class="pfeil">→</span>
+            <span id="u3-chip-neu" class="chip"></span>
+          </div>
+          <div class="eingabe-zeile">
+            <input type="text" id="u3-eingabe" placeholder="Neuer Satz..." autocomplete="off" spellcheck="false" />
+            <button id="u3-pruefen">Überprüfen</button>
+          </div>
+          <div class="karte-fusszeile-links">
+            <span id="u3-punkte" class="punkte-inline">0 / 0 richtig</span>
+          </div>
+          <div id="u3-feedback" class="feedback versteckt"></div>
+          <button id="u3-weiter" class="btn-weiter versteckt">Nächste Übung →</button>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <footer>
-    <p>Built with ❤️ and deployed via GitHub Pages</p>
+    <p>Mit ❤️ gebaut und via GitHub Pages bereitgestellt</p>
   </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
