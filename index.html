@@ -8,8 +8,7 @@
 </head>
 <body>
   <header>
-    <h1>🇩🇪 Deutsche Grammatik</h1>
-    <p class="untertitel">Konjugationsübungen</p>
+    <h1>ich lerne &middot; du lernst &middot; wir &uuml;ben.</h1>
   </header>
 
   <main>
@@ -18,22 +17,31 @@
     <div id="view-home" class="view">
       <div class="karten-grid">
 
-        <button class="uebungs-karte" data-view="view-u1">
-          <span class="uebungs-icon">🔍</span>
-          <h2>Formen bestimmen</h2>
-          <p>Einen Satz analysieren und Personalform, Zeitform sowie Grundform bestimmen.</p>
+        <button class="uebungs-karte uebungs-karte--1" data-view="view-u1">
+          <div class="karte-badge">1</div>
+          <div class="karte-inhalt">
+            <h2>Formen bestimmen</h2>
+            <p>Satz analysieren — Personalform, Zeitform und Grundform bestimmen.</p>
+          </div>
+          <span class="karte-pfeil">→</span>
         </button>
 
-        <button class="uebungs-karte" data-view="view-u2">
-          <span class="uebungs-icon">✍️</span>
-          <h2>Satz schreiben</h2>
-          <p>Aus drei Vorgaben den grammatisch richtigen Satz bilden.</p>
+        <button class="uebungs-karte uebungs-karte--2" data-view="view-u2">
+          <div class="karte-badge">2</div>
+          <div class="karte-inhalt">
+            <h2>Satz schreiben</h2>
+            <p>Aus vier Vorgaben den grammatisch richtigen Satz bilden.</p>
+          </div>
+          <span class="karte-pfeil">→</span>
         </button>
 
-        <button class="uebungs-karte" data-view="view-u3">
-          <span class="uebungs-icon">🔄</span>
-          <h2>Formen jonglieren</h2>
-          <p>Einen Satz durch Änderung einer Form umwandeln.</p>
+        <button class="uebungs-karte uebungs-karte--3" data-view="view-u3">
+          <div class="karte-badge">3</div>
+          <div class="karte-inhalt">
+            <h2>Formen jonglieren</h2>
+            <p>Einen Satz durch Änderung einer Form umwandeln.</p>
+          </div>
+          <span class="karte-pfeil">→</span>
         </button>
 
       </div>
@@ -52,12 +60,12 @@
               <label for="u1-person">Personalform</label>
               <select id="u1-person">
                 <option value="">— wählen —</option>
-                <option value="ich">ich</option>
-                <option value="du">du</option>
-                <option value="er/sie/es">er/sie/es</option>
-                <option value="wir">wir</option>
-                <option value="ihr">ihr</option>
-                <option value="sie/Sie">sie/Sie</option>
+                <option value="1sg">1. Pers. Sg.</option>
+                <option value="2sg">2. Pers. Sg.</option>
+                <option value="3sg">3. Pers. Sg.</option>
+                <option value="1pl">1. Pers. Pl.</option>
+                <option value="2pl">2. Pers. Pl.</option>
+                <option value="3pl">3. Pers. Pl.</option>
               </select>
             </div>
             <div class="formular-zeile">
@@ -97,6 +105,8 @@
             <span id="u2-chip-zeitform" class="chip chip-zeitform"></span>
             <span class="chip-plus">+</span>
             <span id="u2-chip-verb"     class="chip chip-verb"></span>
+            <span class="chip-plus">+</span>
+            <span id="u2-chip-kontext"  class="chip chip-kontext"></span>
           </div>
           <div class="eingabe-zeile">
             <input type="text" id="u2-eingabe" placeholder="z. B. Ich ging." autocomplete="off" spellcheck="false" />
@@ -122,6 +132,8 @@
             <span id="u3-chip-alt" class="chip"></span>
             <span class="pfeil">→</span>
             <span id="u3-chip-neu" class="chip"></span>
+            <span class="chip-plus">·</span>
+            <span id="u3-chip-kontext" class="chip chip-kontext"></span>
           </div>
           <div class="eingabe-zeile">
             <input type="text" id="u3-eingabe" placeholder="Neuer Satz..." autocomplete="off" spellcheck="false" />

@@ -15,15 +15,25 @@ function normalisieren(s) {
   return s.trim().replace(/[.!?]+$/, "").toLowerCase();
 }
 
-function satzErstellen(pronomen, verb, zeitform) {
+function satzErstellen(pronomen, verb, zeitform, kontext) {
   const form = verb.konjugation[zeitform][pronomen.key];
   const p    = pronomen.varianten[0];
-  return p.charAt(0).toUpperCase() + p.slice(1) + " " + form + ".";
+  const subj = p.charAt(0).toUpperCase() + p.slice(1);
+
+  if (zeitform === "Perfekt") {
+    const [hilfsverb, partizip] = form.split(" ");
+    return `${subj} ${hilfsverb} ${kontext} ${partizip}.`;
+  }
+  return `${subj} ${form} ${kontext}.`;
 }
 
-function gueltigenSaetze(pronomen, verb, zeitform) {
+function gueltigenSaetze(pronomen, verb, zeitform, kontext) {
   const form = verb.konjugation[zeitform][pronomen.key];
-  return pronomen.varianten.map(p => `${p} ${form}`);
+  if (zeitform === "Perfekt") {
+    const [hilfsverb, partizip] = form.split(" ");
+    return pronomen.varianten.map(p => `${p} ${hilfsverb} ${kontext} ${partizip}`);
+  }
+  return pronomen.varianten.map(p => `${p} ${form} ${kontext}`);
 }
 
 // ─────────────────────────────────────────────
@@ -48,8 +58,10 @@ function u1NeueAufgabe() {
     zeitform: zufall(ZEITFORMEN),
   };
   const { verb, pronomen, zeitform } = u1.aufgabe;
+  const kontext = zufall(verb.kontexte);
+  u1.aufgabe.kontext = kontext;
 
-  document.getElementById("u1-satz").textContent      = satzErstellen(pronomen, verb, zeitform);
+  document.getElementById("u1-satz").textContent      = satzErstellen(pronomen, verb, zeitform, kontext);
   document.getElementById("u1-person").value          = "";
   document.getElementById("u1-zeitform").value        = "";
   document.getElementById("u1-grundform").value       = "";
@@ -105,10 +117,13 @@ function u2NeueAufgabe() {
     zeitform: zufall(ZEITFORMEN),
   };
   const { verb, pronomen, zeitform } = u2.aufgabe;
+  const kontext = zufall(verb.kontexte);
+  u2.aufgabe.kontext = kontext;
 
   document.getElementById("u2-chip-person").textContent   = pronomen.display;
   document.getElementById("u2-chip-zeitform").textContent = zeitform;
   document.getElementById("u2-chip-verb").textContent     = verb.infinitiv;
+  document.getElementById("u2-chip-kontext").textContent  = kontext;
 
   const eingabe = document.getElementById("u2-eingabe");
   eingabe.value = "";
@@ -124,7 +139,8 @@ function u2Pruefen() {
   if (!eingabe.trim()) return;
 
   const { verb, pronomen, zeitform } = u2.aufgabe;
-  const istRichtig = gueltigenSaetze(pronomen, verb, zeitform)
+  const { kontext } = u2.aufgabe;
+  const istRichtig = gueltigenSaetze(pronomen, verb, zeitform, kontext)
     .some(a => normalisieren(a) === normalisieren(eingabe));
 
   u2.punkte.g++;
@@ -135,7 +151,7 @@ function u2Pruefen() {
   if (istRichtig) {
     fb.textContent = "✓ Richtig!";
   } else {
-    fb.innerHTML = `✗ Falsch — Richtige Antwort: <strong>${satzErstellen(pronomen, verb, zeitform)}</strong>`;
+    fb.innerHTML = `✗ Falsch — Richtige Antwort: <strong>${satzErstellen(pronomen, verb, zeitform, kontext)}</strong>`;
   }
 
   document.getElementById("u2-pruefen").disabled = true;
@@ -174,7 +190,13 @@ function u3NeueAufgabe() {
 
   u3.aufgabe = { verb, pronomen, zeitform, typ, neuPronomen, neuZeitform, neuVerb };
 
-  document.getElementById("u3-satz").textContent = satzErstellen(pronomen, verb, zeitform);
+  // Kontext: wechselt wenn Verb wechselt
+  const kontext    = zufall(verb.kontexte);
+  const neuKontext = typ === "verb" ? zufall(neuVerb.kontexte) : kontext;
+  u3.aufgabe.kontext    = kontext;
+  u3.aufgabe.neuKontext = neuKontext;
+
+  document.getElementById("u3-satz").textContent = satzErstellen(pronomen, verb, zeitform, kontext);
 
   const chipKlasse = typ === "person" ? "chip-person"
                    : typ === "zeitform" ? "chip-zeitform"
@@ -186,6 +208,9 @@ function u3NeueAufgabe() {
   chipAlt.textContent = altWert;
   chipNeu.textContent = neuWert;
 
+  // Kontext-Chip für den neuen Satz
+  document.getElementById("u3-chip-kontext").textContent = neuKontext;
+
   const eingabe = document.getElementById("u3-eingabe");
   eingabe.value = "";
   document.getElementById("u3-feedback").className = "feedback versteckt";
@@ -196,18 +221,18 @@ function u3NeueAufgabe() {
 }
 
 function u3RichtigeKombination() {
-  const { verb, pronomen, zeitform, typ, neuPronomen, neuZeitform, neuVerb } = u3.aufgabe;
-  if (typ === "person")   return { p: neuPronomen, v: verb,    z: zeitform    };
-  if (typ === "zeitform") return { p: pronomen,    v: verb,    z: neuZeitform };
-  /*  typ === "verb"   */ return { p: pronomen,    v: neuVerb, z: zeitform    };
+  const { verb, pronomen, zeitform, typ, neuPronomen, neuZeitform, neuVerb, neuKontext } = u3.aufgabe;
+  if (typ === "person")   return { p: neuPronomen, v: verb,    z: zeitform,    k: neuKontext };
+  if (typ === "zeitform") return { p: pronomen,    v: verb,    z: neuZeitform, k: neuKontext };
+  /*  typ === "verb"   */ return { p: pronomen,    v: neuVerb, z: zeitform,    k: neuKontext };
 }
 
 function u3Pruefen() {
   const eingabe = document.getElementById("u3-eingabe").value;
   if (!eingabe.trim()) return;
 
-  const { p, v, z } = u3RichtigeKombination();
-  const istRichtig = gueltigenSaetze(p, v, z)
+  const { p, v, z, k } = u3RichtigeKombination();
+  const istRichtig = gueltigenSaetze(p, v, z, k)
     .some(a => normalisieren(a) === normalisieren(eingabe));
 
   u3.punkte.g++;
@@ -218,7 +243,7 @@ function u3Pruefen() {
   if (istRichtig) {
     fb.textContent = "✓ Richtig!";
   } else {
-    fb.innerHTML = `✗ Falsch — Richtige Antwort: <strong>${satzErstellen(p, v, z)}</strong>`;
+    fb.innerHTML = `✗ Falsch — Richtige Antwort: <strong>${satzErstellen(p, v, z, k)}</strong>`;
   }
 
   document.getElementById("u3-pruefen").disabled = true;
